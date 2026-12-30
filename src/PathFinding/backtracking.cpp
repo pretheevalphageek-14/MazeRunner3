@@ -42,11 +42,7 @@ bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,st
     return false;
 }
 
-
-
-PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,
-                                Point start,
-                                Point target) {
+PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,Point start,Point target) {
     PathResult result;
 
     if (grid.empty() || grid[0].empty()) {
@@ -56,7 +52,6 @@ PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,
     int rows = grid.size();
     int cols = grid[0].size();
 
-    // Create a 2D visited grid filled with false
     std::vector<std::vector<bool>> visited(rows, std::vector<bool>(cols, false));
 
     auto startTime = std::chrono::high_resolution_clock::now();

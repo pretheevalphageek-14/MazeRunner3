@@ -10,7 +10,8 @@ struct RunnerState {
 struct CatcherPlan {
     int catcherIndex;
     Point assignedTarget;
-    SearchResult search;};
+    SearchResult search;
+};
 
 // Coordinates 4 catchers against 2 runners using Branch & Bound:
 //   - Catcher 0 -> Direct chase on Runner 0

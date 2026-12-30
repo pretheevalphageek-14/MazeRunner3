@@ -1,19 +1,7 @@
-#include <vector>
+#include "backtracking.h"
 #include <chrono>
-struct Point {
-    int r ,c;
-    bool operator == (const Point& other) const{
-        return r == other.r && c == other.c ;
 
-    }
-};
 
-struct PathResult {
-    std::vector<Point> path;
-    std::vector<Point> explored;
-    double time_ms = 0.0;
-
-};
 
 bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,std::vector<std::vector<bool>>& visited,std::vector<Point>& path,std::vector<Point>& explored){
     int rows = grid.size() ,cols = grid[0].size();
@@ -63,4 +51,5 @@ PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,Point 
     result.time_ms = elapsed.count();
 
     return result;
+    
 }

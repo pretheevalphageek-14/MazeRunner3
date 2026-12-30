@@ -1,4 +1,5 @@
 #include <vector>
+#include <chrono>
 struct Point {
     int r ,c;
     bool operator == (const Point& other) const{
@@ -39,4 +40,32 @@ bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,st
 
     path.pop_back();
     return false;
+}
+
+
+
+PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,
+                                Point start,
+                                Point target) {
+    PathResult result;
+
+    if (grid.empty() || grid[0].empty()) {
+        return result;
+    }
+
+    int rows = grid.size();
+    int cols = grid[0].size();
+
+    // Create a 2D visited grid filled with false
+    std::vector<std::vector<bool>> visited(rows, std::vector<bool>(cols, false));
+
+    auto startTime = std::chrono::high_resolution_clock::now();
+
+    dfs(grid, start.r, start.c, target, visited, result.path, result.explored);
+
+    auto endTime = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> elapsed = endTime - startTime;
+    result.time_ms = elapsed.count();
+
+    return result;
 }

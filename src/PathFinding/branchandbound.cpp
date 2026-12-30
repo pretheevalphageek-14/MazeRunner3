@@ -90,6 +90,5 @@ SearchResult findPathBranchAndBound(
             }
         }
     }
-
     return result;
 }

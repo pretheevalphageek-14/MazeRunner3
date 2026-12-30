@@ -7,8 +7,7 @@ struct Point {
         return r == other.r && c == other.c;
     }
     bool operator!=(const Point& other) const {
-        return !(*this == other);
-    }
+        return !(*this == other);}
     bool operator<(const Point& other) const {
         return (r != other.r) ? (r < other.r) : (c < other.c);
     }

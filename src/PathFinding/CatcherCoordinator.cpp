@@ -41,7 +41,8 @@ std::vector<CatcherPlan> coordinateCatchers(
         return plans;
     }
 
-    for (size_t i = 0; i < catchers.size(); ++i) {
+    for (size_t i = 0; i < catchers.size(); ++i) 
+    {
         // Split catchers across available runners (0,1 -> Runner 0; 2,3 -> Runner 1)
         const RunnerState& assignedRunner = runners[(i / 2) % runners.size()];
         bool isAmbushCatcher = (i % 2 == 1);

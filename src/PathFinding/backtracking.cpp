@@ -5,7 +5,6 @@
 
 bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,std::vector<std::vector<bool>>& visited,std::vector<Point>& path,std::vector<Point>& explored){
     int rows = grid.size() ,cols = grid[0].size();
-
     if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] == 1 || visited[r][c]) {
         return false;
     }
@@ -13,7 +12,6 @@ bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,st
     visited[r][c] = true;
     path.push_back({r, c});
     explored.push_back({r, c});
-
     if (r == target.r && c == target.c) {
         return true;
     }
@@ -32,20 +30,16 @@ bool dfs(const std::vector<std::vector<int>>& grid,int r, int c, Point target,st
 
 PathResult findPathBacktracking(const std::vector<std::vector<int>>& grid,Point start,Point target) {
     PathResult result;
-
     if (grid.empty() || grid[0].empty()) {
         return result;
     }
 
     int rows = grid.size();
     int cols = grid[0].size();
-
     std::vector<std::vector<bool>> visited(rows, std::vector<bool>(cols, false));
-
     auto startTime = std::chrono::high_resolution_clock::now();
 
     dfs(grid, start.r, start.c, target, visited, result.path, result.explored);
-
     auto endTime = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::milli> elapsed = endTime - startTime;
     result.time_ms = elapsed.count();
